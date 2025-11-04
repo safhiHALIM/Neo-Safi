@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Modules - NeoSafi</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../style.css">
+    
+    <style>
+        .test-section {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            background: var(--card-bg);
+        }
+        
+        .test-result {
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            font-family: monospace;
+        }
+        
+        .test-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .test-error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        .test-info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        
+        .console-output {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        
+
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="fas fa-flask text-primary me-3"></i>
+                    Module Testing Dashboard
+                </h1>
+                <p class="lead text-muted mb-5">
+                    Test et validation des modules JavaScript de NeoSafi
+                </p>
+            </div>
+        </div>
+
+        <!-- Test Logger -->
+        <div class="test-section">
+            <h3><i class="fas fa-file-alt text-info me-2"></i>Logger Module</h3>
+            <p>Test du système de logging avancé</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <button class="btn btn-info mb-2" onclick="testLogger()">Test Logger</button>
+                    <button class="btn btn-warning mb-2" onclick="testLoggerPerformance()">Test Performance</button>
+                    <button class="btn btn-secondary mb-2" onclick="clearConsole()">Clear Console</button>
+                </div>
+            </div>
+            
+            <div id="logger-result" class="test-result test-info">
+                Cliquez sur "Test Logger" pour commencer les tests
+            </div>
+        </div>
+
+        <!-- Test Storage -->
+        <div class="test-section">
+            <h3><i class="fas fa-database text-success me-2"></i>Storage Module</h3>
+            <p>Test du système de stockage local avec TTL</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <button class="btn btn-success mb-2" onclick="testStorage()">Test Storage</button>
+                    <button class="btn btn-info mb-2" onclick="testStorageAPI()">Test API Spécialisées</button>
+                    <button class="btn btn-warning mb-2" onclick="showStorageStats()">Statistiques</button>
+                </div>
+            </div>
+            
+            <div id="storage-result" class="test-result test-info">
+                Cliquez sur "Test Storage" pour commencer les tests
+            </div>
+        </div>
+
+        <!-- Test Validator -->
+        <div class="test-section">
+            <h3><i class="fas fa-check-circle text-warning me-2"></i>Validator Module</h3>
+            <p>Test du système de validation avec règles personnalisées</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <input type="email" class="form-control mb-2" id="test-email" placeholder="test@example.com">
+                    <input type="text" class="form-control mb-2" id="test-card" placeholder="1234 5678 9012 3456">
+                    <button class="btn btn-warning mb-2" onclick="testValidator()">Test Validation</button>
+                </div>
+            </div>
+            
+            <div id="validator-result" class="test-result test-info">
+                Entrez des valeurs et cliquez sur "Test Validation"
+            </div>
+        </div>
+
+        <!-- Test DOM -->
+        <div class="test-section">
+            <h3><i class="fas fa-code text-primary me-2"></i>DOM Module</h3>
+            <p>Test des utilitaires de manipulation DOM</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <button class="btn btn-primary mb-2" onclick="testDOM()">Test DOM Utils</button>
+                    <button class="btn btn-info mb-2" onclick="testDOMCache()">Test Cache</button>
+                    <div id="test-element" class="alert alert-secondary mt-2" style="display: none;">
+                        Élément de test pour manipulation DOM
+                    </div>
+                </div>
+            </div>
+            
+            <div id="dom-result" class="test-result test-info">
+                Cliquez sur "Test DOM Utils" pour commencer les tests
+            </div>
+        </div>
+
+        <!-- Test Theme -->
+        <div class="test-section">
+            <h3><i class="fas fa-palette text-secondary me-2"></i>Theme Module</h3>
+            <p>Test du gestionnaire de thèmes</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <button class="btn btn-secondary mb-2" onclick="testTheme()">Test Theme Manager</button>
+                    <button class="btn btn-dark mb-2" onclick="toggleThemeTest()">Toggle Theme</button>
+                    <button class="btn btn-outline-secondary mb-2" onclick="addCustomTheme()">Add Custom Theme</button>
+                </div>
+            </div>
+            
+            <div id="theme-result" class="test-result test-info">
+                Cliquez sur "Test Theme Manager" pour commencer les tests
+            </div>
+        </div>
+
+        <!-- Test Payment -->
+        <div class="test-section">
+            <h3><i class="fas fa-credit-card text-danger me-2"></i>Payment Module</h3>
+            <p>Test du processeur de paiement</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <button class="btn btn-danger mb-2" onclick="testPaymentModule()">Test Payment Processor</button>
+                    <button class="btn btn-info mb-2" onclick="simulatePurchase()">Simulate Purchase</button>
+                </div>
+            </div>
+            
+            <div id="payment-result" class="test-result test-info">
+                Cliquez sur "Test Payment Processor" pour commencer les tests
+            </div>
+        </div>
+
+        <!-- Console Output -->
+        <div class="test-section">
+            <h3><i class="fas fa-terminal text-dark me-2"></i>Console Output</h3>
+            <p>Sortie console en temps réel</p>
+            
+            <div id="console-output" class="console-output">
+                Console output will appear here...
+            </div>
+        </div>
+
+        <!-- Application Stats -->
+        <div class="test-section">
+            <h3><i class="fas fa-chart-bar text-success me-2"></i>Application Statistics</h3>
+            <p>Statistiques et métriques de l'application</p>
+            
+            <button class="btn btn-success mb-3" onclick="showAppStats()">Show Statistics</button>
+            
+            <div id="app-stats" class="test-result test-info">
+                Cliquez sur "Show Statistics" pour afficher les métriques
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Product Card (hidden) -->
+    <div style="display: none;">
+        <button class="buy-btn" data-product="Test Product" data-price="99" data-id="test-1">Test Buy</button>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Application principale -->
+    <script type="module">
+        import logger from './js/utils/logger.js';
+        import DOM from './js/utils/dom.js';
+        import Storage from './js/utils/storage.js';
+        import validator from './js/utils/validator.js';
+        import { generateId, formatPrice, isValidEmail } from './js/utils/helpers.js';
+
+        // Exposer les modules pour les tests
+        window.testModules = {
+            logger,
+            DOM,
+            Storage,
+            validator,
+            helpers: { generateId, formatPrice, isValidEmail }
+        };
+
+        // Rediriger console.log vers notre affichage
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+        const originalInfo = console.info;
+
+        const consoleOutput = document.getElementById('console-output');
+
+        function appendToConsole(message, type = 'log') {
+            const timestamp = new Date().toLocaleTimeString();
+            const prefix = {
+                log: '📝',
+                error: '❌',
+                warn: '⚠️',
+                info: 'ℹ️'
+            }[type] || '📝';
+            
+            consoleOutput.textContent += `[${timestamp}] ${prefix} ${message}\n`;
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        console.log = (...args) => {
+            originalLog(...args);
+            appendToConsole(args.join(' '), 'log');
+        };
+
+        console.error = (...args) => {
+            originalError(...args);
+            appendToConsole(args.join(' '), 'error');
+        };
+
+        console.warn = (...args) => {
+            originalWarn(...args);
+            appendToConsole(args.join(' '), 'warn');
+        };
+
+        console.info = (...args) => {
+            originalInfo(...args);
+            appendToConsole(args.join(' '), 'info');
+        };
+
+        // Attendre que l'application soit chargée
+        window.addEventListener('load', () => {
+            console.log('🚀 Test environment ready!');
+            console.log('📦 Modules loaded:', Object.keys(window.testModules));
+        });
+    </script>
+
+    <!-- Test Functions -->
+    <script>
+        // Test Logger
+        function testLogger() {
+            const { logger } = window.testModules;
+            const result = document.getElementById('logger-result');
+            
+            try {
+                logger.info('Testing logger module...');
+                logger.debug('Debug message test');
+                logger.warn('Warning message test');
+                logger.error('Error message test', { test: 'data' });
+                
+                logger.group('Test Group', () => {
+                    logger.info('Message inside group');
+                    logger.debug('Debug inside group');
+                });
+                
+                result.className = 'test-result test-success';
+                result.textContent = '✅ Logger tests completed successfully! Check console output.';
+            } catch (error) {
+                result.className = 'test-result test-error';
+                result.textContent = `❌ Logger test failed: ${error.message}`;
+            }
+        }
+
+        function testLoggerPerformance() {
+            const { logger } = window.testModules;
+            const result = document.getElementById('logger-result');
+            
+            logger.performance('Test Operation', async () => {
+                await new Promise(resolve => setTimeout(resolve, 100));
+                return 'Operation completed';
+            }).then(result => {
+                console.log('Performance test result:', result);
+            });
+        }
+
+        // Test Storage
+        function testStorage() {
+            const { Storage } = window.testModules;
+            const result = document.getElementById('storage-result');
+            
+            try {
+                // Test basic operations
+                Storage.set('test-key', 'test-value');
+                const value = Storage.get('test-key');
+                console.log('Storage get/set test:', value);
+                
+                // Test TTL
+                Storage.set('ttl-key', 'expires-soon', 1000); // 1 second
+                console.log('TTL test set');
+                
+                // Test object storage
+                Storage.set('object-test', { name: 'Test', value: 123 });
+                const obj = Storage.get('object-test');
+                console.log('Object storage test:', obj);
+                
+                result.className = 'test-result test-success';
+                result.textContent = '✅ Storage tests completed! Check console for details.';
+            } catch (error) {
+                result.className = 'test-result test-error';
+                result.textContent = `❌ Storage test failed: ${error.message}`;
+            }
+        }
+
+        function testStorageAPI() {
+            const { Storage } = window.testModules;
+            
+            try {
+                // Test theme API
+                Storage.theme.set('dark');
+                console.log('Theme stored:', Storage.theme.get());
+                
+                // Test preferences API
+                Storage.preferences.set('language', 'fr');
+                Storage.preferences.set('notifications', true);
+                console.log('Preferences:', Storage.preferences.getAll());
+                
+                // Test cart API
+                Storage.cart.add({ id: 1, name: 'Test Product', price: 99 });
+                console.log('Cart items:', Storage.cart.get());
+                console.log('Cart count:', Storage.cart.count());
+                
+            } catch (error) {
+                console.error('Storage API test failed:', error);
+            }
+        }
+
+        function showStorageStats() {
+            const { Storage } = window.testModules;
+            const result = document.getElementById('storage-result');
+            
+            const stats = Storage.getStats();
+            result.className = 'test-result test-info';
+            result.innerHTML = `
+                <strong>Storage Statistics:</strong><br>
+                Total Items: ${stats.totalItems}<br>
+                Total Size: ${stats.totalSize} bytes<br>
+                Expired Items: ${stats.expiredItems}<br>
+                Available: ${stats.available ? 'Yes' : 'No'}
+            `;
+        }
+
+        // Test Validator
+        function testValidator() {
+            const { validator } = window.testModules;
+            const result = document.getElementById('validator-result');
+            
+            const email = document.getElementById('test-email').value;
+            const card = document.getElementById('test-card').value;
+            
+            try {
+                const emailResult = validator.validate(email, 'required|email');
+                const cardResult = validator.validate(card, 'cardNumber');
+                
+                console.log('Email validation:', emailResult);
+                console.log('Card validation:', cardResult);
+                
+                result.className = 'test-result test-info';
+                result.innerHTML = `
+                    <strong>Validation Results:</strong><br>
+                    Email (${email}): ${emailResult.isValid ? '✅ Valid' : '❌ ' + emailResult.errors.join(', ')}<br>
+                    Card (${card}): ${cardResult.isValid ? '✅ Valid' : '❌ ' + cardResult.errors.join(', ')}
+                `;
+            } catch (error) {
+                result.className = 'test-result test-error';
+                result.textContent = `❌ Validator test failed: ${error.message}`;
+            }
+        }
+
+        // Test DOM
+        function testDOM() {
+            const { DOM } = window.testModules;
+            const result = document.getElementById('dom-result');
+            const testElement = document.getElementById('test-element');
+            
+            try {
+                // Test selection
+                const element = DOM.$('#test-element');
+                console.log('DOM selection test:', element);
+                
+                // Test manipulation
+                DOM.addClass(testElement, 'alert-success');
+                testElement.style.display = 'block';
+                testElement.textContent = 'DOM manipulation successful!';
+                
+                // Test creation
+                const newElement = DOM.createElement('div', {
+                    className: 'alert alert-info mt-2'
+                }, 'Created with DOM.createElement');
+                
+                testElement.parentNode.appendChild(newElement);
+                
+                setTimeout(() => {
+                    DOM.removeElement(newElement, 300);
+                }, 2000);
+                
+                result.className = 'test-result test-success';
+                result.textContent = '✅ DOM tests completed! Element should be visible above.';
+            } catch (error) {
+                result.className = 'test-result test-error';
+                result.textContent = `❌ DOM test failed: ${error.message}`;
+            }
+        }
+
+        function testDOMCache() {
+            const { DOM } = window.testModules;
+            
+            console.time('DOM Selection with Cache');
+            for (let i = 0; i < 1000; i++) {
+                DOM.$('#test-element');
+            }
+            console.timeEnd('DOM Selection with Cache');
+            
+            DOM.clearCache();
+            console.log('DOM cache cleared');
+        }
+
+        // Test Theme
+        function testTheme() {
+            const result = document.getElementById('theme-result');
+            
+            if (window.NeoSafiApp && window.NeoSafiApp.getModule) {
+                const themeManager = window.NeoSafiApp.getModule('theme');
+                if (themeManager) {
+                    const currentTheme = themeManager.getCurrentTheme();
+                    const themes = themeManager.getAvailableThemes();
+                    
+                    result.className = 'test-result test-success';
+                    result.innerHTML = `
+                        <strong>Theme Manager Status:</strong><br>
+                        Current Theme: ${currentTheme}<br>
+                        Available Themes: ${themes.map(t => t.name).join(', ')}<br>
+                        ✅ Theme manager is working!
+                    `;
+                } else {
+                    result.className = 'test-result test-error';
+                    result.textContent = '❌ Theme manager not found';
+                }
+            } else {
+                result.className = 'test-result test-error';
+                result.textContent = '❌ Application not loaded yet';
+            }
+        }
+
+        function toggleThemeTest() {
+            if (window.NeoSafiApp) {
+                const themeManager = window.NeoSafiApp.getModule('theme');
+                if (themeManager) {
+                    themeManager.toggleTheme();
+                    console.log('Theme toggled to:', themeManager.getCurrentTheme());
+                }
+            }
+        }
+
+        function addCustomTheme() {
+            if (window.NeoSafiApp) {
+                const themeManager = window.NeoSafiApp.getModule('theme');
+                if (themeManager) {
+                    themeManager.addTheme('test', {
+                        name: 'Test Theme',
+                        icon: 'fas fa-flask',
+                        colors: {
+                            primary: '#ff6b6b',
+                            secondary: '#4ecdc4',
+                            background: '#ffe66d',
+                            surface: '#ffffff',
+                            text: '#2c3e50'
+                        }
+                    });
+                    console.log('Custom theme added!');
+                }
+            }
+        }
+
+        // Test Payment
+        function testPaymentModule() {
+            const result = document.getElementById('payment-result');
+            
+            if (window.NeoSafiApp) {
+                const paymentProcessor = window.NeoSafiApp.getModule('payment');
+                if (paymentProcessor) {
+                    result.className = 'test-result test-success';
+                    result.textContent = '✅ Payment processor loaded and ready!';
+                    console.log('Payment processor:', paymentProcessor);
+                } else {
+                    result.className = 'test-result test-error';
+                    result.textContent = '❌ Payment processor not found';
+                }
+            } else {
+                result.className = 'test-result test-error';
+                result.textContent = '❌ Application not loaded yet';
+            }
+        }
+
+        function simulatePurchase() {
+            const buyButton = document.querySelector('.buy-btn');
+            if (buyButton) {
+                buyButton.click();
+                console.log('Purchase simulation triggered');
+            }
+        }
+
+        // Application Stats
+        function showAppStats() {
+            const result = document.getElementById('app-stats');
+            
+            if (window.NeoSafiApp) {
+                const modules = window.NeoSafiApp.modules ? Array.from(window.NeoSafiApp.modules.keys()) : [];
+                const { Storage } = window.testModules;
+                const storageStats = Storage.getStats();
+                
+                result.className = 'test-result test-info';
+                result.innerHTML = `
+                    <strong>Application Statistics:</strong><br>
+                    Loaded Modules: ${modules.join(', ')}<br>
+                    Storage Items: ${storageStats.totalItems}<br>
+                    Storage Size: ${storageStats.totalSize} bytes<br>
+                    Performance: ${performance.now().toFixed(2)}ms since page load<br>
+                    Memory: ${performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1024 / 1024) + 'MB' : 'Not available'}<br>
+                    Initialized: ${window.NeoSafiApp.isReady ? window.NeoSafiApp.isReady() : 'Unknown'}
+                `;
+            } else {
+                result.className = 'test-result test-error';
+                result.textContent = '❌ Application not loaded yet';
+            }
+        }
+
+        // Clear Console
+        function clearConsole() {
+            document.getElementById('console-output').textContent = 'Console cleared...\n';
+        }
+
+        // Auto-refresh stats every 5 seconds
+        setInterval(() => {
+            if (document.getElementById('app-stats').textContent.includes('Application Statistics')) {
+                showAppStats();
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

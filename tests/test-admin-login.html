@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Admin Login - NeoSafi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .test-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+        .log-area {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 1rem;
+            height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-card">
+        <h3 class="text-center mb-4">🔧 Test Admin Login</h3>
+        
+        <form id="testForm">
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" class="form-control" id="username" value="neosafiadmin">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" value="neosafi2024">
+            </div>
+            <button type="submit" class="btn btn-primary w-100" id="loginBtn">
+                Test Login
+            </button>
+        </form>
+        
+        <div class="mt-3">
+            <button class="btn btn-success w-100" onclick="testDirectRedirect()">
+                Test Direct Redirect to Dashboard
+            </button>
+        </div>
+        
+        <div class="mt-3">
+            <button class="btn btn-info w-100" onclick="checkFiles()">
+                Check Files Existence
+            </button>
+        </div>
+        
+        <div class="log-area" id="logArea">
+            <div><strong>Test Logs:</strong></div>
+        </div>
+    </div>
+
+    <script>
+        // Simple logging function
+        function log(message) {
+            const logArea = document.getElementById('logArea');
+            const time = new Date().toLocaleTimeString();
+            logArea.innerHTML += `<div>[${time}] ${message}</div>`;
+            logArea.scrollTop = logArea.scrollHeight;
+            console.log(message);
+        }
+
+        // Test credentials
+        const credentials = {
+            'admin': 'admin123',
+            'neosafiadmin': 'neosafi2024',
+            'demo': 'demo123'
+        };
+
+        // Test login function
+        function testLogin(username, password) {
+            log(`Testing login with username: ${username}`);
+            
+            if (credentials[username] === password) {
+                log('✅ Credentials are valid!');
+                
+                // Create session
+                const sessionData = {
+                    username,
+                    loginTime: Date.now(),
+                    sessionId: 'test-' + Math.random().toString(36).substr(2, 9),
+                    expiresAt: Date.now() + (24 * 60 * 60 * 1000)
+                };
+                
+                try {
+                    localStorage.setItem('admin_session', JSON.stringify(sessionData));
+                    log('✅ Session created successfully');
+                    log('Session data: ' + JSON.stringify(sessionData, null, 2));
+                    
+                    // Test redirect
+                    log('🔄 Attempting redirect to simple-admin-dashboard.html...');
+                    setTimeout(() => {
+                        window.location.href = 'simple-admin-dashboard.html';
+                    }, 2000);
+                    
+                } catch (error) {
+                    log('❌ Error creating session: ' + error.message);
+                }
+                
+            } else {
+                log('❌ Invalid credentials');
+                log(`Expected password for ${username}: ${credentials[username]}`);
+                log(`Received password: ${password}`);
+            }
+        }
+
+        // Test direct redirect
+        function testDirectRedirect() {
+            log('🔄 Testing direct redirect...');
+            try {
+                window.location.href = 'simple-admin-dashboard.html';
+            } catch (error) {
+                log('❌ Redirect failed: ' + error.message);
+            }
+        }
+
+        // Check if files exist
+        async function checkFiles() {
+            log('🔍 Checking file existence...');
+            
+            const files = [
+                'admin-dashboard.html',
+                'js/admin-dashboard.js',
+                'js/utils/storage.js',
+                'js/utils/logger.js',
+                'js/utils/dom.js',
+                'js/utils/helpers.js'
+            ];
+            
+            for (const file of files) {
+                try {
+                    const response = await fetch(file, { method: 'HEAD' });
+                    if (response.ok) {
+                        log(`✅ ${file} - EXISTS`);
+                    } else {
+                        log(`❌ ${file} - NOT FOUND (${response.status})`);
+                    }
+                } catch (error) {
+                    log(`❌ ${file} - ERROR: ${error.message}`);
+                }
+            }
+        }
+
+        // Form submission
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            testLogin(username, password);
+        });
+
+        // Initial log
+        log('🚀 Test page loaded');
+        log('Available credentials: ' + Object.keys(credentials).join(', '));
+    </script>
+</body>
+</html>
